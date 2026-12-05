@@ -291,9 +291,9 @@ I'll list here all the custom cluster attribute with explanation about how to us
 |0xff01|0x00A0|160|t.uint32_t|Timer| Time, 1 to 86400 seconds|read/write/report|
 |0xff01|0x00A1|161|t.uint32_t|Timer_countDown| Seconds remaining on timer|read/report|
 |0xff01|0x00B0|176|t.Bool|unknown|0,1|read/report|
-|0xff01|0x0101|257|t.LVList| |read/report|
+|0xff01|0x0101|257|t.LVList|unknown| |read/report|
 |0xff01|0x012A|298|t.enum8|unknown|60|read/write/report|
-|0xff01|0x012C|300|t.LVList|unknown|  |read/report|
+|0xff01|0x012C|300|t.LVList|unknown| |read/report|
 |0xff01|0x0200|512|t.bitmap32|dev_status| ok=0x00000000, leak cable disconnected=0x00000040, temperature sensor disconnected=0x00000020|read/report|
 |0xff01|0x0202|514|t.enum8|unknown|1|read/report|
 |0xff01|0x0203|515|t.enum8|unknown|12|read/report|
