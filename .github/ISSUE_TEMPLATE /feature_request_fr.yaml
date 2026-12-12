@@ -1,13 +1,13 @@
 name: "Demande de fonctionnalité"
-description: Proposer une amélioration ou une nouvelle fonctionnalité pour Neviweb130
+description: Proposer une amélioration ou une nouvelle fonctionnalité pour sinope-zha
 title: "[FEATURE]: "
 labels: ["enhancement"]
-projects: ["Sinope neviweb130"]
+projects: ["Sinope sinope-zha"]
 body:
   - type: markdown
     attributes:
       value: |
-        Merci de contribuer à l’évolution de Neviweb130 !  
+        Merci de contribuer à l’évolution de sinope-zha !  
         Les demandes de fonctionnalités nous aident à améliorer l’intégration pour tous.
   - type: input
     id: title
@@ -51,7 +51,6 @@ body:
         - Controllers de charge
         - Détecteur de fuite
         - Valve
-        - API / Compte Neviweb
         - Update / Backup
         - Autre
     validations:
