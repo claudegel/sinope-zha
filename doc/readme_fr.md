@@ -891,9 +891,9 @@ Suivez les instructions pour créer vos automatisations.
 Les automatisations sont disponibles ici : (Elles seront prochainement révisées afin de fonctionner avec des entités dotées d’attributs)
 ![blueprints](automation/blueprints)
 
-- envoyer_la_température_extérieure:
-  - Celsius: ![send temperature Celsius](automation/blueprints/send_outdoor_temperature.yaml)
-  - Fahrenheit: ![send temperature Fahrenheit](automation/blueprints/send_outdoor_Fahrenheit_temperature.yaml)
+- envoyer_la_température_extérieure: ![send_outdor_temperature](automation/blueprints/outdoor_temperature/README.md)
+  - Celsius: ![send temperature Celsius](automation/blueprints/outdoor_temperature/send_outdoor_temperature.yaml)
+  - Fahrenheit: ![send temperature Fahrenheit](automation/blueprints/outdoor_temperature/send_outdoor_Fahrenheit_temperature.yaml)
 
 Vous pouvez utiliser 0xff01 ou 65281 dans vos automatisations. Il est possible de transmettre la température à intervalles réguliers 
 ou lors d'un changement de la température extérieure. Veillez à ne pas dépasser 60 minutes, faute de quoi l'affichage du thermostat 
@@ -913,20 +913,19 @@ Vous pouvez utiliser n’importe quelle source de température, locale ou distan
 ```
 
 - Envoi de l'heure à vos thermostats. Cette opération est désormais effectuée automatiquement par ZHA.
-  - ![send time](automation/blueprints/send_time_to_thermostats.yaml)
 - Configurez le thermostat de manière à ce que la petite icône « Eco » clignote pendant les périodes de pointe. Pour arrêter le clignotement
-  de cette icône, créez un autre automatisme avec la valeur -128 à la fin de la période de pointe.
-  - ![show dr logo](automation/blueprints/show_dr_logo.yaml)
-  - ![Hide dr logo](automation/blueprints/stop_dr_logo.yaml)
+  de cette icône, créez un autre automatisme avec la valeur -128 à la fin de la période de pointe. ![send_outdor_temperature](automation/blueprints/show_dr_logo/README.md)
+  - ![show dr logo](automation/blueprints/show_dr_logo/show_dr_logo.yaml)
+  - ![Hide dr logo](automation/blueprints/show_dr_logo/stop_dr_logo.yaml)
 - Envoyez les codes d'icônes météo au thermostat TH1134ZB-HC en utilisant les codes de conditions d'OpenWeatherMap (voir ![icônes](www)).
   Vous pouvez également récupérer le numéro de l'icône depuis Neviweb130, qui le tire lui-même de Neviweb.
   - Dans ce cas, vous devez configurer deux automatisations, car les codes correspondant aux conditions météorologiques sont identiques
     pour la journée et la nuit, alors que les icônes affichées sur le thermostat sont différentes.
-    - ![show day time icons](automation/blueprints/update_icon_openweathermap_day.yaml)
-    - ![show night time icons](automation/blueprints/update_icon_openweathermap_night.yaml)
+    - ![show day time icons](automation/blueprints/update_icon/update_icon_openweathermap_day.yaml)
+    - ![show night time icons](automation/blueprints/update_icon/update_icon_openweathermap_night.yaml)
 - Envoyez les codes des icônes météo au thermostat TH1134ZB-HC en utilisant les codes des conditions météorologiques d’Environnement Canada :
   - Dans ce cas, il ne vous faut qu’une seule automatisation :
-    - ![show icons](automation/blueprints/update_icon_env_canada.yaml)  
+    - ![show icons](automation/blueprints/update_icon/update_icon_env_canada.yaml)  
 
 ### Réinitialisation matérielle de l’appareil:
 - Thermostats:
