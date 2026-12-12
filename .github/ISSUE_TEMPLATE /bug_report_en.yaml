@@ -1,5 +1,5 @@
 name: "Bug Report (EN)"
-description: Report a problem with the Neviweb130 integration
+description: Report a problem with the sinope-zha integration
 title: "[BUG]: "
 labels: ["bug"]
 projects: ["Sinope-zha"]
@@ -57,7 +57,6 @@ body:
         - Load Controller
         - Valve
         - Leak sensor
-        - API / Neviweb account
         - Update / Backup
         - Other
     validations:
