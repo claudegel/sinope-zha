@@ -1,13 +1,13 @@
 name: "Feature Request (EN)"
-description: Suggest an improvement or new functionality for Neviweb130
+description: Suggest an improvement or new functionality for sinope-zha
 title: "[FEATURE]: "
 labels: ["enhancement"]
-projects: ["Sinope neviweb130"]
+projects: ["Sinope sinope-zha"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for contributing to the evolution of Neviweb130!
+        Thank you for contributing to the evolution of sinope-zha!
         Feature requests help us improve integration for everyone.
   - type: input
     id: title
@@ -51,7 +51,6 @@ body:
         - Load Controllers
         - Leak sensors
         - Valve
-        - API / Compte Neviweb
         - Update / Backup
         - Other
     validations:
