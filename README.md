@@ -41,7 +41,7 @@ Report a problem or suggest an improvement: [Open an issue](https://github.com/c
 Since version v0.8.0 new devices are correctly added to ZHA.
 
 ### Valve platform
-Valve platform was recently added to ZHA. Valves in switch.py will be soon transfered to valve.py. I need to check if I need to set 
+Valve platform was recently added to ZHA. Valves in switch.py will soon be transfered to valve.py. I need to check if I need to set 
 a regular valve.py quirks in zha-device-handlers first or if we can just add one in sinope-zha quirks.
 
 # Home assistant configuration:
