@@ -38,7 +38,7 @@ Report a problem or suggest an improvement: [Open an issue](https://github.com/c
 ## Announcement
 
 ### New device pairing now work
-Since version v009 new devices are correctly added to ZHA.
+Since version v0.8.0 new devices are correctly added to ZHA.
 
 ### Valve platform
 Valve platform was recently added to ZHA. Valves in switch.py will be soon transfered to valve.py. I need to check if I need to set 
