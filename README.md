@@ -1,6 +1,48 @@
-# sinope-zha
-This is a custom quirks for sinope zigbee devices for testing before it is added to zha-device-handlers. It also explain how to setup those quirks in Home Assistant to use and test them before they are merged in zha-device-handlers.
-You can use it as a regular custom_component along with ZHA. On HA start, ZHA will load his quirks and after load the sinope-zha quirks.
+## sinope-zha
+[🇫🇷 Version française](doc/readme_fr.md)
+> 💛 **Enjoying this integration?**  
+> If you'd like to support its ongoing development, you can contribute here:
+> [![Support via PayPal](https://cdn.rawgit.com/twolfson/paypal-github-button/1.0.0/dist/button.svg)](https://www.paypal.me/phytoressources/) or 
+> [![Donate via Interac](https://img.shields.io/badge/Interac-Don-orange?style=for-the-badge)](doc/Donations.md)
+
+This is a custom quirks for Sinope zigbee devices for testing before it is added to zha-device-handlers. It also explain how to setup those quirks in Home Assistant to use and test them before they are merged in zha-device-handlers.
+You can use it as a regular custom_component along with ZHA. On HA start, ZHA will load his quirks and after load the sinope-zha quirks to replace the originals.
+
+Report a problem or suggest an improvement: [Open an issue](https://github.com/claudegel/sinope-zha/issues/new/choose)
+
+## Table of contents
+
+- [Announcement](#announcement)
+- [HA configuration](#home-assistant-configuration)
+- [ZHA V2](#zha-v2)
+- [Editing quirks](#editing-the-quirks)
+- [Attributes description](#custom-cluster-attributes-description)
+- [Thermostats](#thermostats)
+- [Lights and dimmers](#lights-and-dimmers)
+- [Switch](#switch)
+- [Load Controller](#load-controller)
+- [Calypso](#calypso)
+- [Multi controller](#multi-controller)
+- [Valves](#valves)
+- [Valves G2](#valves-g2)
+- [Leak Sensors](#leak-sensors)
+- [Leak Sensors (new)](#leak-sensors-new)
+- [Tank level monitor](#tank-level-monitor)
+- [Devices reporting](#devices-reporting)
+- [Flow meter configuration](#flow-meter-configuration)
+- [Light double tap, long press reporting](#light-double-tap-long-press-reporting)
+- [LM4110ZB level reporting](#lm4110zb-level-reporting)
+- [Automation examples](#automation-examples)
+- [Device hard reset](#device-hard-reset)
+
+## Announcement
+
+### New device pairing now work
+Since version v009 new devices are correctly added to ZHA.
+
+### Valve platform
+Valve platform was recently added to ZHA. Valves in switch.py will be soon transfered to valve.py. I need to check if I need to set 
+a regular valve.py quirks in zha-device-handlers first or if we can just add one in sinope-zha quirks.
 
 # Home assistant configuration:
 - in /config directory create a new directory zhaquirks -> /config/zhaquirks
@@ -33,27 +75,24 @@ You should see the following:
 ```
 
 # Editing the quirks:
-You can edit the files as you like and restart HA to test your changes. If it work please contribute.
 
-# ZHA-V2 (adding device not working correctly):
+You can edit the files as you wish and restart HA to test your changes. If it work please contribute by sending a PR.
+
+## ZHA-V2:
 
 Sinope-zha is now implementing V2 for ZHA. This imply many changes:
 - No need to use ieee in your automations. Most important attributes are now implemented as sensor, number, select, binary_sensor and button.
   You can send data directly to them.
-- Temperature in your automation can be sent as normal °C, no need to send °C * 100. The conversion is done automatically in both direction
+- Temperature in your automation can be sent as normal °C, no need to send °C * 100. The conversion is done automatically in both direction.
 - You can configure your device directly in ZHA device page.
-- ZHA-V2 detect new paired devices differently from V1. If your devices was in ZHA V1 before switching to V2, it will be detected without problem.
-  If your devices have never been connected to ZHA. For some devices they are not detected correctly and this can lead to missing attributes
-  or functions. The solution in that case is to simply remove the V2 quirks files (four files) from config/zhaquirks directory. Delete your
-  new device from ZHA and restart HA. Then repair your device in ZHA-V1. Once done and your devices are all loaded. Re-add the four V2 quirks files
-  and restart HA. Your device should work correctly with ZHA-V2.
-- Please report device model that are not correctly detected in V2. Known models that do not paire correctly in V2 are TH112xZB-G2, TH1123ZB
-  and TH1124ZB.
+- ZHA-V2 detect new paired devices differently from V1. Now the devices pairing work correctly in V2.
 
-# Custom cluster attributes details:
+### Custom cluster attributes description:
 
 I'll list here all the custom cluster attribute with explanation about how to use them in your automation.
-- **Thermostats:** (TH1123ZB, TH1123ZB-G2, TH1124ZB,TH1124ZB-G2, TH1300ZB, TH1400ZB, TH1500ZB, TH1134ZB-HC, HP6000ZB-MA, HP6000ZB-HS, HP6000ZB-GE, OTH3600-GA-ZB)
+### Thermostats: 
+    (TH1123ZB, TH1123ZB-G2, TH1124ZB,TH1124ZB-G2, TH1300ZB, TH1400ZB, TH1500ZB, TH1134ZB-HC, 
+    HP6000ZB-MA, HP6000ZB-HS, HP6000ZB-GE, OTH3600-GA-ZB)
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -182,7 +221,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 |0x0702|0x0000|0|t.uint48_t|CurrentSummationDelivered|watt/hr	|read/report|
 |0x0702|0x0200|512|t.bitmap8|status|0=ok|read/report|
 
-- **lights and dimmer**: (SW2500ZB, SW2500ZB-G2, DM2500ZB, DM2500ZB-G2, DM2550ZB, DM2550ZB-G2)
+### Lights and dimmers:
+    (SW2500ZB, SW2500ZB-G2, DM2500ZB, DM2500ZB-G2, DM2550ZB, DM2550ZB-G2)
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -216,7 +256,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 |0x0008|0x0000|0|t.uint8_t|CurrentLevel| 0=0%, 254=100%|read/report|
 |0x0008|0x0011|17|t.uint8_t|OnLevel| 0=0%, 254=100%|read/write|
 
-- **Switch**: (SP2600ZB, SP2610ZB)
+### Switch: 
+    (SP2600ZB, SP2610ZB)
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -233,7 +274,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 | --- | --- | --- | --- | --- | --- | ---|
 |0x0006|0x0000|0|t.Bool|OnOff| 0=off, 1=on|report/read|
 
-- **Load Controller**: (RM3250ZB)
+### Load Controller: 
+    (RM3250ZB)
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -261,7 +303,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 | --- | --- | --- | --- | --- | --- | ---|
 |0x0702|0x0000|0|t.uint48_t|CurrentSummationDelivered|watt/hr|read/report|
 
-- **Calypso**: (RM3500ZB)  water tank controller
+### Calypso: 
+    (RM3500ZB)  water tank controller
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -319,7 +362,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 | --- | --- | --- | --- | --- | --- | ---|
 |0x0702|0x0000|0|t.uint48_t|CurrentSummationDelivered|Watt/hr|read/report|
 
-- **multi controller**: (MC3100ZB) 
+### Multi controller: 
+    (MC3100ZB) 
 
 |Endpoint|Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | --- | ---|
@@ -353,7 +397,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 |1|0x000F|0x006F|111|t.bitmap8|status-flag|0x00=false, 0x01=true|read/report|
 |2|0x000F|0x006F|111|t.bitmap8|status-flag|0x00=false, 0x01=true|read/report|
 
-- **Valve**: VA4200WZ, VA4201WZ, VA4200ZB VA4201ZB, VA4220ZB, VA4221ZB
+### Valves: 
+    (VA4200WZ, VA4201WZ, VA4200ZB VA4201ZB, VA4220ZB, VA4221ZB)
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -372,7 +417,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 |0x0702|0x0300|768|t.enum8|unit_of_measure| 7=L/h|read|
 |0x0702|0x0306|774|t.bitmap8|metering_device_type|2  = Water Metering|read|
 
-- **Valve G2**: (VA4220ZB G2, VA4221ZB G2) with flow meter
+### Valves G2: 
+    (VA4220ZB G2, VA4221ZB G2) with flow meter
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -420,7 +466,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 |0x0702|0x0306|774|t.bitmap8|metering_device_type|2 = Water Metering|read|
 |0x0702|0x0400|1024|t.int24s|instantaneous_demand|0|report/read|
 
-- **Leak Sensors**: (WL4200, WL4200S, WL4200C)
+### Leak Sensors: 
+    (WL4200, WL4200S, WL4200C)
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -443,8 +490,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 |0x0500|0x0002|2|t.bitmap16|zone_status|48=ok, 49=Leak_detected, 50=Probe_disconected, 51=leak_and_probe, 56=Low_battery, 58=Connector_low_bat|read/report|
 |0x0500|0x0030|48|t.uint16_t|leak_alarm| 0=no leak, 1=leak|read|
 
-
-- **Leak Sensors**: (WL4210)
+### Leak Sensors (new): 
+    (WL4210)
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -474,7 +521,8 @@ I'll list here all the custom cluster attribute with explanation about how to us
 |0x0500|0x0002|2|t.bitmap16|zone_status|48=ok, 49=Leak_detected, 50=Probe_disconected, 51=leak_and_probe, 56=Low_battery, 58=Connector_low_bat|read/report|
 |0x0500|0x0030|48|t.uint16_t|leak_alarm| 0=no leak, 1=leak|read|
 
-- **Tank level monitor**: (LM4110-ZB) 
+### Tank level monitor: 
+    (LM4110-ZB) 
 
 |Cluster|Attributes|Attribute decimal|Data type|Function |Value|Access|
 | --- | --- | --- | --- | --- | --- | ---|
@@ -495,7 +543,7 @@ I'll list here all the custom cluster attribute with explanation about how to us
 
 Propane level is reported as gauge needle angle cluster 0x000c, attribute 0x0055. There is no % value. In neviweb this is calculated depending on gauge type 5-95 or 10-80. If you need to set an alarm at 20% tank capacity then target angle 182 for 5-95 and 10-80 gauge. For 30% value 5-95 = 221 and 10-80 = 216. 
 
-# Devices reporting
+### Devices reporting:
 
 Device reporting allow device to report any changes that occur on some cluster attributes. It is done automatically by ZHA. If it is not working, no reporting, it is possible that the binding fail between your device and your Zigbee gateway. in that case you'll need to proceed manually. You can do it by installing ZHA Toolkit (https://github.com/mdeweerd/zha-toolkit) **v0.8.31** or higher, and following example below:
 
@@ -585,62 +633,21 @@ Following are the cluster/attributes set for reporting in Neviweb. Never go abov
 |hc_model_mac_addr|0xff01|0x0267| |5|64800| |null|
 | |0xff01|0x013B| |0|65535| |null|
 
-# Setting the flow meter model for your VA422xZB valve 2n gen.
-To add your flow meter to your valve, you need to use the service ZHA Toolkit: Write Attribute. The data to set the flow meter is written in an attr_type array. The command is different for each type of flow meter: (It is possible that ZHA will throw an error for the read_after_write portion but the attribute will be updated correctly).
-- FS4220: (3/4 inch)
-```
-service: zha_toolkit.attr_write
-data:
-  ieee: 50:0b:91:40:00:03:ed:b0 <-- your valve ieee
-  endpoint: 1
-  cluster: 0xff01
-  attribute: 0x0240
-  attr_type: 0x48
-  attr_val: [32, 12, 0, 194, 17, 0, 0, 136, 119, 0, 0, 1, 0, 0, 0]
-  read_before_write: false
-  read_after_write: true
-```
-- FS4221: (one inch)
-```
-service: zha_toolkit.attr_write
-data:
-  ieee: 50:0b:91:40:00:03:ed:b0 <-- your valve ieee
-  endpoint: 1
-  cluster: 0xff01
-  attribute: 0x0240
-  attr_type: 0x48
-  attr_val: [32, 12, 0, 159, 38, 0, 0, 76, 85, 1, 0, 1, 0, 0, 0]
-  read_before_write: false
-  read_after_write: true
-```
-- FS4222: (1.5 inch)
-```
-service: zha_toolkit.attr_write
-data:
-  ieee: 50:0b:91:40:00:03:ed:b0 <-- your valve ieee
-  endpoint: 1
-  cluster: 0xff01
-  attribute: 0x0240
-  attr_type: 0x48
-  attr_val: [32, 12, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
-  read_before_write: false
-  read_after_write: true
-```
-- No flow meter:
-```
-service: zha_toolkit.attr_write
-data:
-  ieee: 50:0b:91:40:00:03:ed:b0 <-- your valve ieee
-  endpoint: 1
-  cluster: 0xff01
-  attribute: 0x0240
-  attr_type: 0x48
-  attr_val: [32, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
-  read_before_write: false
-  read_after_write: true
-```
+### Flow meter configuration:
 
-## Light switch and dimmer double tap, long press reporting : 
+# Setting the flow meter model for your VA422xZB valve 2n gen:
+
+Flow meter configuration is now done directly in the device page in a select menu. Just select which flow meter is connected 
+to your valve and it is automatically configured.
+
+Model availables:
+- FS4220, 3/4 inch flow meter
+- FS4221, 1 inch flow meter
+- FS4222, new model to come soon
+- No flow meter
+
+### Light double tap, long press reporting: 
+
 Sinopé light switches (SW2500ZB), dimmer (DM2500ZB and DM2550ZB) supports single, double and long click, but requires to enable device reporting on attribute 0x0054, cluster 0xff01 to get the action fired in ZHA. To proceed use zha_toolkit services and follow the example below : 
 
 The action done on the light switch and dimmer is defined in the cluster: 0xff01 attribute: 0x0054.
@@ -653,7 +660,7 @@ The action done on the light switch and dimmer is defined in the cluster: 0xff01
 |Long press UP|0x0054|3|
 |Long press DOWN|0x0054|19|
 
-### a) create the reporting :
+### a) create the reporting:
 Here is an example of how to proceed.
 In this example : 
 - 50:0b:91:40:00:03:db:c2 is your light switch 
@@ -685,7 +692,7 @@ data:
   event_done: zha_done
 ```
 
-### c) Automation example : 
+### c) Automation example: 
 ```
 alias: Enable desk light when double tap on light switch
 description: ""
@@ -716,12 +723,13 @@ For automations you will have access to those events in the UI for device trigge
 - "Turn on" continuously pressed
 - "Turn off" continuously pressed
 
-# LM4110-ZB setup for angle and level % reporting :
-This sensor is a sleepy device. That mean the device is sleeping and wake up at specific interval to report his state. When it is sleeping it is impossible to reach hit.
-We can't send any command to that device except when it is awake.
-To be able to configure the device you need to install ZHA-TOOLKIT component. This will allow to do all operations to setup the device.
+### LM4110ZB level reporting:
 
-the steps to configure your LM4110-ZB sensor is as follow:
+This sensor is a sleepy device. That mean the device is sleeping and wake up at specific interval to report his state. When it is sleeping 
+it is impossible to reach hit. We can't send any command to that device except when it is awake. To be able to configure the device you 
+need to install ZHA-TOOLKIT component. This will allow to do all operations to setup the device.
+
+The steps to configure your LM4110-ZB sensor is as follow:
 
 ### setup reporting:
 
@@ -877,7 +885,7 @@ template:
           {% endif %}
 ```
 
-# Automation examples:
+### Automation examples:
 
 In this section we include various examples of automations availables via blueprints you can use in HA.
 The blueprints are located in automation/blueprints subdirectory. You need to copy them to HA config/blueprints/automation/sinope-zha. 
@@ -918,7 +926,7 @@ You can use any temperature source, local or remote.
   - In that case you need only one automation:
     - ![show icons](automation/blueprints/update_icon_env_canada.yaml)  
 
-# Device hard reset:
+### Device hard reset:
 - Thermostats:
 
     - Raise the temperature until the display change.
@@ -926,7 +934,3 @@ You can use any temperature source, local or remote.
     - Push once the upper button to get YES on the display.
     - Push both button simutanously and release immediately. DONE should appear on the screen.
     - The thermostat will restart with factory setup.
-
-## Buy me a coffee
-If you want to make donation as appreciation of my work, you can do so via PayPal. Thank you!
-[![Support via PayPal](https://cdn.rawgit.com/twolfson/paypal-github-button/1.0.0/dist/button.svg)](https://www.paypal.me/phytoressources/)
