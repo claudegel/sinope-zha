@@ -64,7 +64,7 @@ body:
         - Valve
         - Leak sensor
         - Update / Backup
-        - Others
+        - Other
     validations:
       required: true
 
