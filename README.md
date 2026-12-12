@@ -648,9 +648,10 @@ Model availables:
 
 ### Light double tap, long press reporting: 
 
-Sinopé light switches (SW2500ZB), dimmer (DM2500ZB and DM2550ZB) supports single, double and long click, but requires to enable device reporting on attribute 0x0054, cluster 0xff01 to get the action fired in ZHA. To proceed use zha_toolkit services and follow the example below : 
+Sinopé light switches (SW2500ZB), dimmer (DM2500ZB and DM2550ZB) supports single, double and long click, but requires to enable 
+device reporting on attribute 0x0054, cluster 0xff01 to get the action fired in ZHA. This is done automatically by ZHA-V2: 
 
-The action done on the light switch and dimmer is defined in the cluster: 0xff01 attribute: 0x0054.
+The action done on the light switch and dimmer is defined in the cluster:
 |Description|Attribute|Value received|
 | --- | --- | --- |
 |Single Tap UP|0x0054|2|
@@ -660,39 +661,7 @@ The action done on the light switch and dimmer is defined in the cluster: 0xff01
 |Long press UP|0x0054|3|
 |Long press DOWN|0x0054|19|
 
-### a) create the reporting:
-Here is an example of how to proceed.
-In this example : 
-- 50:0b:91:40:00:03:db:c2 is your light switch 
-- 00:12:4b:00:24:c0:c1:e0 is your Zigbee Coordinator
-
-```
-service: zha_toolkit.conf_report
-data:
-  ieee: 50:0b:91:40:00:03:db:c2
-  cluster: 0xff01
-  attribute: 0x0054
-  manf: 4508
-  min_interval: 0
-  max_interval: 0
-  reportable_change: 1
-  tries: 3
-  event_success: zha_report_success_trigger_event
-  event_fail: zha_report_fail_trigger_event
-  event_done: zha_done
-```
-
-### b) Specify the bind to your coordinator :
-```
-service: zha_toolkit.bind_ieee
-data:
-  ieee: 50:0b:91:40:00:03:db:c2
-  command_data: 00:12:4b:00:24:c0:c1:e0
-  cluster: 65281
-  event_done: zha_done
-```
-
-### c) Automation example: 
+### Automation example: (will be updated with ZHA-V2 attribute entities sensors)
 ```
 alias: Enable desk light when double tap on light switch
 description: ""
@@ -726,8 +695,8 @@ For automations you will have access to those events in the UI for device trigge
 ### LM4110ZB level reporting:
 
 This sensor is a sleepy device. That mean the device is sleeping and wake up at specific interval to report his state. When it is sleeping 
-it is impossible to reach hit. We can't send any command to that device except when it is awake. To be able to configure the device you 
-need to install ZHA-TOOLKIT component. This will allow to do all operations to setup the device.
+it is impossible to reach hit. We can't send any command to that device except when it is awake. The device configuration for reporting
+is done by ZHA-V2. In case it didn't succeed, you need to install ZHA-TOOLKIT component. This will allow to do all operations to setup the device.
 
 The steps to configure your LM4110-ZB sensor is as follow:
 
@@ -887,19 +856,23 @@ template:
 
 ### Automation examples:
 
-In this section we include various examples of automations availables via blueprints you can use in HA.
-The blueprints are located in automation/blueprints subdirectory. You need to copy them to HA config/blueprints/automation/sinope-zha. 
-If the directory does not exists just create it. Then all automations blueprints will be availables via Parameters / automations and scenes / Blueprints tab. 
+In ZHA-V2 the automations are much easier. No need to use device IEEE, cluster/attributes. In this section we include various examples of 
+automations availables via blueprints you can use in HA.
+
+The blueprints are located in automation/blueprints sub directory. You need to copy them to HA config/blueprints/automation/sinope-zha. 
+If the directory does not exists just create it. Then all automations blueprints will be available via Parameters / automations and scenes / Blueprints tab. 
 Follow the instructions to create your automations.
 
-Availables automations are availables there:
+Automations are available there: (They will be reviewed to work whit attribute entities soon)
 ![blueprints](automation/blueprints)
 
 - send_outdoor_temperature:
   - Celsius: ![send temperature Celsius](automation/blueprints/send_outdoor_temperature.yaml)
   - Fahrenheit: ![send temperature Fahrenheit](automation/blueprints/send_outdoor_Fahrenheit_temperature.yaml)
 
-You can use either 0xff01 or 65281 in automation. You can send temperature on regular timely basis or when the outside temperature change. Do not pass over 60 minutes or thermostat display will go back to setpoint display. You can change that delay with the outdoor_temp_timeout attribute 0x0011.
+You can use either 0xff01 or 65281 in automation. You can send temperature on regular timely basis or when the outside temperature change. 
+Do not pass over 60 minutes or thermostat display will go back to setpoint display. You can change that delay with the outdoor_temp_timeout 
+attribute 0x0011.
 
   - setting the outside temperature sensor:
 
@@ -913,13 +886,16 @@ You can use any temperature source, local or remote.
         state_class: measurement
         state: "{{ state_attr('weather.openweathermap', 'temperature') }}"
 ```
+
 - Sending time to your thermostats. This is now done automatically by ZHA.
   - ![send time](automation/blueprints/send_time_to_thermostats.yaml)
 - Setting the little icon Eco to flash on the thermostat during peak. To stop the icon flashing make another automation with value: -128 at the end of peak period.
   - ![show dr logo](automation/blueprints/show_dr_logo.yaml)
   - ![Hide dr logo](automation/blueprints/stop_dr_logo.yaml)
-- Send weather icons codes to TH1134ZB-HC thermostat using Openweathermap conditions codes: (see ![icons](www))
-  - In that case you need to set two automations as the weather conditions codes are the same for day time and night time but the icons on the thermostat are different.
+- Send weather icons codes to TH1134ZB-HC thermostat using Openweathermap conditions codes: (see ![icons](www)). Or grab icon number from neviweb130
+  which get it from Neviweb.
+  - In that case you need to set two automations as the weather conditions codes are the same for day time and night time but the
+    icons on the thermostat are different.
     - ![show day time icons](automation/blueprints/update_icon_openweathermap_day.yaml)
     - ![show night time icons](automation/blueprints/update_icon_openweathermap_night.yaml)
 - Send weather icons codes to TH1134ZB-HC thermostat using Environment Canada weather conditions codes:
