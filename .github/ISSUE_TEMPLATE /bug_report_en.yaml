@@ -2,16 +2,18 @@ name: "Bug Report (EN)"
 description: Report a problem with the sinope-zha integration
 title: "[BUG]: "
 labels: ["bug"]
-projects: ["Sinope-zha"]
+
 body:
   - type: markdown
     attributes:
       value: |
         Thank you for using sinope-zha and filling this issue!
+
         Before creating an issue, make sure you have:
         - The latest version of the integration
         - Checked Home Assistant and ZHA logs
         - Tested a restart of Home Assistant
+
   - type: input
     id: version
     attributes:
@@ -20,6 +22,7 @@ body:
       placeholder: "vX.Y.Z"
     validations:
       required: true
+
   - type: input
     id: ha_version
     attributes:
@@ -27,6 +30,7 @@ body:
       placeholder: "2024.12.x"
     validations:
       required: true
+
   - type: textarea
     id: description
     attributes:
@@ -35,6 +39,7 @@ body:
       placeholder: "Describe the expected behavior and the observed behavior."
     validations:
       required: true
+
   - type: textarea
     id: reproduction
     attributes:
@@ -46,8 +51,9 @@ body:
         3. Observe...
     validations:
       required: true
+
   - type: dropdown
-    id: device_type
+    id: devicee_type
     attributes:
       label: Type of device affected
       options:
@@ -61,13 +67,13 @@ body:
         - Other
     validations:
       required: true
+
   - type: textarea
     id: logs
     attributes:
       label: Home Assistant and/or ZHA logs
       description: |
-        Enable debug log level if necessary in configuration.yaml:
-        ```
+        Enable debug log level if necessary in configuration.yaml:  ```yaml
         logger:
           default: warning
           logs:
@@ -78,6 +84,7 @@ body:
       placeholder: "Paste the relevant logs here."
     validations:
       required: false
+
   - type: textarea
     id: config
     attributes:
@@ -86,6 +93,7 @@ body:
       render: yaml
     validations:
       required: false
+
   - type: checkboxes
     id: checklist
     attributes:
