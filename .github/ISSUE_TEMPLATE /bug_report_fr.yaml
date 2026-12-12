@@ -1,13 +1,13 @@
 name: "Rapport de bug"
-description: Signaler un problème avec l’intégration Neviweb130
+description: Signaler un problème avec l’intégration sinope-zha
 title: "[BUG]: "
 labels: ["bug"]
-projects: ["Sinope neviweb130"]
+projects: ["Sinope-zha"]
 body:
   - type: markdown
     attributes:
       value: |
-        Merci d’utiliser Neviweb130 et de rapporter cette issue!
+        Merci d’utiliser sinope-zha et de rapporter cette issue!
         Avant de créer une issue, assurez-vous d’avoir :
         - La dernière version de l’intégration
         - Vérifié les logs Home Assistant
@@ -15,7 +15,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Version de l’intégration neviweb130
+      label: Version de l’intégration sinope-zha / ZHA
       description: "Version installée (ex: 4.0.1)"
       placeholder: "vX.Y.Z"
     validations:
@@ -57,7 +57,6 @@ body:
         - Controlleur de charge
         - Détecteur de fuite
         - Valve
-        - API / Compte Neviweb
         - Update / Backup
         - Autre
     validations:
@@ -65,14 +64,15 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Logs Home Assistant et/ou neviweb130
+      label: Logs Home Assistant et/ou ZHA
       description: |
         Activez le debug si nécessaire dans configuration.yaml :
         ```
         logger:
           default: warning
           logs:
-            custom_components.neviweb130: debug
+            zha: debug
+            zhaquirks: debug
         ```
       render: shell
       placeholder: "Collez ici les logs pertinents."
