@@ -41,7 +41,7 @@ Report a problem or suggest an improvement: [Open an issue](https://github.com/c
 Since version v0.8.0 new devices are correctly added to ZHA.
 
 ### Valve platform
-Valve platform was recently added to ZHA. Valves in switch.py will soon be transfered to valve.py. I need to check if I need to set 
+Valve platform was recently added to ZHA. Valves in switch.py will soon be transferred to valve.py. I need to check if I need to set 
 a regular valve.py quirks in zha-device-handlers first or if we can just add one in sinope-zha quirks.
 
 # Home assistant configuration:
@@ -863,7 +863,7 @@ The blueprints are located in automation/blueprints sub directory. You need to c
 If the directory does not exists just create it. Then all automations blueprints will be available via Parameters / automations and scenes / Blueprints tab. 
 Follow the instructions to create your automations.
 
-Automations are available there: (They will be reviewed to work whit attribute entities soon)
+Automations are available there: (They will be reviewed to work with attribute entities soon)
 ![blueprints](automation/blueprints)
 
 - send_outdoor_temperature: ![send_outdor_temperature](automation/blueprints/outdoor_temperature/README.md)
