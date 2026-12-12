@@ -2,15 +2,15 @@ name: "Bug Report (EN)"
 description: Report a problem with the Neviweb130 integration
 title: "[BUG]: "
 labels: ["bug"]
-projects: ["Sinope neviweb130"]
+projects: ["Sinope-zha"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for using Neviweb130 and filling this issue!
+        Thank you for using sinope-zha and filling this issue!
         Before creating an issue, make sure you have:
         - The latest version of the integration
-        - Checked Home Assistant and neviweb130 logs
+        - Checked Home Assistant and ZHA logs
         - Tested a restart of Home Assistant
   - type: input
     id: version
@@ -65,14 +65,15 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Home Assistant and/or neviweb130 logs
+      label: Home Assistant and/or ZHA logs
       description: |
         Enable debug log level if necessary in configuration.yaml:
         ```
         logger:
           default: warning
           logs:
-            custom_components.neviweb130: debug
+            zha: debug
+            zhaquirks: debug
         ```
       render: shell
       placeholder: "Paste the relevant logs here."
