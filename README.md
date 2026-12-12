@@ -888,8 +888,8 @@ You can use any temperature source, local or remote.
 ```
 
 - Sending time to your thermostats. This is now done automatically by ZHA.
-- Setting the little icon Eco to flash on the thermostat during peak. To stop the icon flashing make another automation with value: -128 at the end of peak period.
-  ![send_outdor_temperature](automation/blueprints/show_dr_logo/README.md)
+- Setting the little icon Eco to flash on the thermostat during peak. To stop the icon flashing make another automation with value: -128 at
+  the end of peak period. ![send_outdor_temperature](automation/blueprints/show_dr_logo/README.md)
   - ![show dr logo](automation/blueprints/show_dr_logo/show_dr_logo.yaml)
   - ![Hide dr logo](automation/blueprints/show_dr_logo/stop_dr_logo.yaml)
 - Send weather icons codes to TH1134ZB-HC thermostat using Openweathermap conditions codes: (see ![icons](www)). Or grab icon number from neviweb130
