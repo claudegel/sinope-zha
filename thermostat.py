@@ -25,6 +25,7 @@ from zigpy.zcl.clusters.hvac import Thermostat, UserInterface
 from zigpy.zcl.foundation import (
     ZCL_CLUSTER_REVISION_ATTR,
     BaseAttributeDefs,
+    DataTypeId,
     ZCLAttributeDef,
 )
 
@@ -431,9 +432,21 @@ class SinopeTechnologiesManufacturerCluster(ManufacturerReportingMixin, CustomCl
         unknown_attr_2: Final = ZCLAttributeDef(id=0x0075, type=t.bitmap32, access="rwp", is_manufacturer_specific=True)
         unknown_attr_3: Final = ZCLAttributeDef(id=0x0080, type=t.uint32_t, access="rp", is_manufacturer_specific=True)
         unknown_attr_4: Final = ZCLAttributeDef(id=0x0100, type=t.uint8_t, access="rp", is_manufacturer_specific=True)
-        unknown_attr_5: Final = ZCLAttributeDef(id=0x0101, type=t.LVList, access="rp", is_manufacturer_specific=True)
+        unknown_attr_5: Final = ZCLAttributeDef(
+            id=0x0101,
+            type=t.LVList,
+            zcl_type=DataTypeId.array,
+            access="rp",
+            is_manufacturer_specific=True,
+        )
         unknown_attr_6: Final = ZCLAttributeDef(id=0x0102, type=t.uint8_t, access="r", is_manufacturer_specific=True)
-        unknown_attr_7: Final = ZCLAttributeDef(id=0x0103, type=t.LVList, access="r", is_manufacturer_specific=True)
+        unknown_attr_7: Final = ZCLAttributeDef(
+            id=0x0103,
+            type=t.LVList,
+            zcl_type=DataTypeId.array,
+            access="r",
+            is_manufacturer_specific=True,
+        )
         setpoint: Final = ZCLAttributeDef(id=0x0104, type=t.int16s, access="rw", is_manufacturer_specific=True)
         air_floor_mode: Final = ZCLAttributeDef(id=0x0105, type=FloorMode, access="rw", is_manufacturer_specific=True)
         aux_output_mode: Final = ZCLAttributeDef(id=0x0106, type=AuxMode, access="rw", is_manufacturer_specific=True)
@@ -455,7 +468,13 @@ class SinopeTechnologiesManufacturerCluster(ManufacturerReportingMixin, CustomCl
         time_format: Final = ZCLAttributeDef(id=0x0114, type=TimeFormat, access="rwp", is_manufacturer_specific=True)
         gfci_status: Final = ZCLAttributeDef(id=0x0115, type=GfciStatus, access="rp", is_manufacturer_specific=True)
         hvac_mode: Final = ZCLAttributeDef(id=0x0116, type=SystemMode, access="r", is_manufacturer_specific=True)
-        unknown_attr_8: Final = ZCLAttributeDef(id=0x0117, type=t.LVList, access="r", is_manufacturer_specific=True)
+        unknown_attr_8: Final = ZCLAttributeDef(
+            id=0x0117,
+            type=t.LVList,
+            zcl_type=DataTypeId.array,
+            access="r",
+            is_manufacturer_specific=True,
+        )
         aux_connected_load: Final = ZCLAttributeDef(
             id=0x0118, type=t.uint16_t, access="rw", is_manufacturer_specific=True
         )
@@ -467,7 +486,13 @@ class SinopeTechnologiesManufacturerCluster(ManufacturerReportingMixin, CustomCl
             id=0x012A, type=PumpDuration, access="rwp", is_manufacturer_specific=True
         )
         current_setpoint: Final = ZCLAttributeDef(id=0x012B, type=t.int16s, access="rwp", is_manufacturer_specific=True)
-        unknown_attr_9: Final = ZCLAttributeDef(id=0x012C, type=t.LVList, access="r", is_manufacturer_specific=True)
+        unknown_attr_9: Final = ZCLAttributeDef(
+            id=0x012C,
+            type=t.LVList,
+            zcl_type=DataTypeId.array,
+            access="r",
+            is_manufacturer_specific=True,
+        )
         report_local_temperature: Final = ZCLAttributeDef(
             id=0x012D, type=t.int16s, access="rp", is_manufacturer_specific=True
         )

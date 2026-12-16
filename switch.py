@@ -514,9 +514,21 @@ class SinopeManufacturerCluster(ManufacturerReportingMixin, CustomCluster):
         timer: Final = ZCLAttributeDef(id=0x00A0, type=t.uint32_t, access="rw", is_manufacturer_specific=True)
         timer_countdown: Final = ZCLAttributeDef(id=0x00A1, type=t.uint32_t, access="r", is_manufacturer_specific=True)
         unknown_attr_12: Final = ZCLAttributeDef(id=0x00B0, type=t.Bool, access="rp", is_manufacturer_specific=True)
-        unknown_attr_13: Final = ZCLAttributeDef(id=0x0101, type=t.LVList, access="rp", is_manufacturer_specific=True)
+        unknown_attr_13: Final = ZCLAttributeDef(
+            id=0x0101,
+            type=t.LVList,
+            zcl_type=DataTypeId.array,
+            access="rp",
+            is_manufacturer_specific=True,
+        )
         unknown_attr_14: Final = ZCLAttributeDef(id=0x012A, type=t.enum8, access="rwp", is_manufacturer_specific=True)
-        unknown_attr_15: Final = ZCLAttributeDef(id=0x012C, type=t.LVList, access="rp", is_manufacturer_specific=True)
+        unknown_attr_15: Final = ZCLAttributeDef(
+            id=0x012C,
+            type=t.LVList,
+            zcl_type=DataTypeId.array,
+            access="rp",
+            is_manufacturer_specific=True,
+        )
         dev_status: Final = ZCLAttributeDef(id=0x0200, type=DeviceStatus, access="rp", is_manufacturer_specific=True)
         unknown_attr_16: Final = ZCLAttributeDef(id=0x0202, type=t.enum8, access="rp", is_manufacturer_specific=True)
         unknown_attr_17: Final = ZCLAttributeDef(id=0x0203, type=t.enum8, access="rp", is_manufacturer_specific=True)
